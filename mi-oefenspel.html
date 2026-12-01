@@ -163,7 +163,7 @@
           {
             fase: "Stap 1 · Engageren",
             doel: "Contact, veiligheid, acceptatie. Nog geen plan. Non-verbaal denk je: open houding, geen verhoor.",
-            client: "Wéér zo’n gesprek. School kan me niks schelen. En bemoei je niet met mijn kamer, daar gaat het toch om gamen.",
+            client: "Wéér zo’n gesprek. School kan me niks schelen.",
             hint: "Hij voelt zich aangevallen. Eerst relatie. Geen waarom-vraag, geen regie overnemen.",
             options: [
               { t: "Waarom spijbel je dan als je later iets cools wilt worden?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
@@ -471,7 +471,7 @@
 
     function updateHud() {
       const fase = (state.screen === "play" && currentCase().steps[state.step]) ? currentCase().steps[state.step].fase.split("·")[0].trim() : "";
-      $("#hud-case").textContent = state.screen === "home" ? "Start" : (state.screen === "end" ? "Afronding" : (fase || "Gesprek"));
+      $("#hud-case").textContent = state.screen === "home" ? "Start" : (state.screen === "end" ? "Afronding" : (state.screen === "brief" ? "Startgesprek" : (fase || "Gesprek")));
       $("#hud-score").textContent = "Score " + state.scores.s;
       $("#btn-home").hidden = state.screen === "home";
     }
@@ -481,6 +481,7 @@
       const app = $("#app");
       if (state.screen === "home") app.innerHTML = viewHome();
       else if (state.screen === "end") app.innerHTML = viewEnd();
+      else if (state.screen === "brief") app.innerHTML = viewBrief();
       else app.innerHTML = viewStep();
       const key = talkKey();
       app.classList.toggle("waiting", !!key && !state.last && Talker.isWaiting(key));
@@ -512,6 +513,17 @@
           </div>
         </div>
         <p class="small" style="margin-top:16px">Tip: speel eerst één casus klassikaal. In de eindopname moeten studenten zelf formuleren; dit spel traint de keuzes per fase.</p>
+      `;
+    }
+
+    function viewBrief() {
+      const c = currentCase();
+      return `
+        <div class="kicker">${c.title}</div>
+        <p class="client">Voor je met Amir praat</p>
+        <p class="meta">Je bent zijn begeleider. Dit is jullie eerste gesprek. Amir is 15 en zit in de derde klas. Zijn moeder heeft gevraagd of je met hem wilt praten. Ze maakt zich zorgen: hij spijbelt, zijn cijfers zakken en hij zit veel op zijn kamer te gamen.</p>
+        <p class="meta">Je hebt hem nog niet eerder gesproken en nog niets gezegd. Hij begint.</p>
+        <div class="row"><button class="cta" data-begin="1">Start het gesprek</button></div>
       `;
     }
 
@@ -595,17 +607,20 @@
     function bind() {
       document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
         state.only = null;
-        state.caseIndex = 0; state.step = 0; state.screen = "play"; state.last = null;
+        state.caseIndex = 0; state.step = 0; state.screen = "brief"; state.last = null;
         resetScores(); computeMaxFor(CASES); render();
       });
       document.querySelectorAll("[data-pick]").forEach(el => el.onclick = () => {
         const i = Number(el.getAttribute("data-pick"));
         state.only = i;
-        state.caseIndex = i; state.step = 0; state.screen = "play"; state.last = null;
+        state.caseIndex = i; state.step = 0; state.screen = (i === 0 ? "brief" : "play"); state.last = null;
         resetScores(); computeMaxFor([CASES[i]]); render();
       });
       document.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
         state.screen = "home"; render();
+      });
+      document.querySelectorAll("[data-begin]").forEach(el => el.onclick = () => {
+        state.screen = "play"; state.last = null; render();
       });
       document.querySelectorAll("[data-opt]").forEach(el => el.onclick = () => {
         const i = Number(el.getAttribute("data-opt"));

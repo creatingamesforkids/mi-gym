@@ -70,7 +70,7 @@
       steps: [
         {
           fase: "Stap 1 · Engageren",
-          client: "Wéér zo’n gesprek. School kan me niks schelen. En bemoei je niet met mijn kamer, daar gaat het toch om gamen.",
+          client: "Wéér zo’n gesprek. School kan me niks schelen.",
           options: [
             { t: "Waarom spijbel je dan als je later iets cools wilt worden?", q: "bad", fb: "De waarom-vraag klinkt als verwijt en activeert reactance. Bij adolescenten is weerstand vaak normaal. Beter: erken de weerstand en geef autonomie." },
             { t: "Ik hoor dat je hier niet op zit te wachten. Dat snap ik. Jij bepaalt wat je deelt. Hoe is het voor jou om hier te zitten?", q: "good", fb: "Goed: je toont acceptatie en geeft autonomie terug. Relatie en veiligheid eerst, voordat je over school of gamen praat." },
@@ -111,7 +111,7 @@
       ]
     };
 
-    const state = { step: 0, last: null, score: 0, total: 0 };
+    const state = { started: false, step: 0, last: null, score: 0, total: 0 };
     // Amir spreekt: speelt de video met geluid, laat je pas kiezen als hij uitgesproken is.
     const Talker = {
       key: null, done: true, onDone: null, timer: null, els: null,
@@ -193,7 +193,23 @@
       d.querySelectorAll("[data-opt]").forEach(el => { el.disabled = false; });
     }
 
+    const BRIEF = `
+            <div class="phase">Startgesprek</div>
+            <div class="client">Voor je met Amir praat</div>
+            <p style="margin:0 0 10px;color:var(--muted)">Je bent zijn begeleider. Dit is jullie eerste gesprek. Amir is 15 en zit in de derde klas. Zijn moeder heeft gevraagd of je met hem wilt praten. Ze maakt zich zorgen: hij spijbelt, zijn cijfers zakken en hij zit veel op zijn kamer te gamen.</p>
+            <p style="margin:0 0 12px;color:var(--muted)">Je hebt hem nog niet eerder gesproken en nog niets gezegd. Hij begint.</p>
+            <button class="cta" data-begin="1">Start het gesprek</button>`;
+
     function render() {
+      if (!state.started) {
+        document.getElementById("scoreLine").textContent = CASE.title;
+        const d = document.getElementById("dialogue");
+        d.className = "dialogue";
+        d.innerHTML = BRIEF;
+        document.querySelector("[data-begin]").onclick = () => { state.started = true; render(); };
+        Talker.stop();
+        return;
+      }
       const s = CASE.steps[state.step];
       const answered = state.last !== null;
       const waiting = !answered && Talker.isWaiting(stepKey());
