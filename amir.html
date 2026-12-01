@@ -13,7 +13,6 @@
     .subtitle{color:var(--muted);margin:0 0 24px;}
     .scene{display:flex;gap:20px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;}
     .video-wrap{flex:0 0 320px;}
-    video{width:100%;border-radius:12px;background:#000;}
     .dialogue{flex:1;}
     .phase{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600;}
     .client{font-size:1.1rem;font-style:italic;margin:8px 0 12px;}
@@ -27,6 +26,16 @@
     .fb.bad{background:var(--bad-bg);color:#7a2222;}
     .score{font-size:.82rem;color:var(--muted);text-align:right;margin-bottom:8px;}
     footer{margin-top:32px;font-size:.78rem;color:var(--muted);text-align:center;}
+    @media (max-width:640px){.scene{flex-direction:column;}.video-wrap{flex:none;width:100%;}}
+    .talk{position:relative;border-radius:12px;overflow:hidden;background:#000;line-height:0;}
+    .talk video{width:100%;display:block;cursor:pointer;}
+    .talk-tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;border:0;background:rgba(0,0,0,.45);color:#fff;font:600 1rem/1.3 system-ui,-apple-system,sans-serif;cursor:pointer;padding:12px;}
+    .talk-tap[hidden]{display:none;}
+    .talk-tap span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 16px;}
+    .talk-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font:13px/1.3 system-ui,-apple-system,sans-serif;color:#6b645c;}
+    .talk-replay{background:none;border:1px solid #d9d0c2;border-radius:999px;padding:4px 10px;font:inherit;color:inherit;cursor:pointer;}
+    .talk-replay[hidden]{display:none;}
+    .waiting button.opt{opacity:.45;cursor:not-allowed;}
   </style>
 </head>
 <body>
@@ -35,7 +44,16 @@
       <h1>Rollenspel Amir – de 4 fases</h1>
       <p class="subtitle">15 jaar, spijbelt en gamed veel. Oefen engageren, focussen, ontlokken en plannen.</p>
     </header>
-    <main id="app"></main>
+    <main id="app">
+      <div class="score" id="scoreLine"></div>
+      <div class="scene" id="scene">
+        <div class="video-wrap" id="talker">
+          <div class="talk"><video playsinline webkit-playsinline preload="auto"></video><button type="button" class="talk-tap" hidden><span>▶ Tik om naar Amir te luisteren</span></button></div>
+<div class="talk-bar"><span class="talk-status"></span><button type="button" class="talk-replay" hidden>↻ Nog eens horen</button></div>
+        </div>
+        <div class="dialogue" id="dialogue"></div>
+      </div>
+    </main>
     <footer>Oefening voor MBO Sociaal Werk niveau 4 · geen echte cliëntgegevens</footer>
   </div>
   <audio id="player"></audio>
@@ -90,6 +108,71 @@
     };
 
     const state = { step: 0, last: null, score: 0, total: 0 };
+    // Amir spreekt: speelt de video met geluid, laat je pas kiezen als hij uitgesproken is.
+    const Talker = {
+      key: null, done: true, onDone: null, timer: null, els: null,
+      init(root) {
+        const q = s => root.querySelector(s);
+        this.els = { video: q("video"), tap: q(".talk-tap"), status: q(".talk-status"), replay: q(".talk-replay") };
+        const v = this.els.video;
+        v.muted = false; v.defaultMuted = false; v.volume = 1;
+        v.addEventListener("ended", () => this.finish());
+        v.addEventListener("error", () => { if (this.key) this.finish("De video kon niet laden. Lees de tekst en kies je reactie."); });
+        v.addEventListener("playing", () => {
+          this.els.tap.hidden = true;
+          if (!this.done) {
+            this.status("Amir is aan het woord…");
+            clearTimeout(this.timer);
+            const left = (isFinite(v.duration) ? v.duration - v.currentTime : 12) + 2;
+            this.timer = setTimeout(() => this.finish(), left * 1000);
+          }
+        });
+        v.addEventListener("click", () => { if (v.paused) this.play(); });
+        this.els.tap.addEventListener("click", () => this.play());
+        this.els.replay.addEventListener("click", () => { v.currentTime = 0; this.play(); });
+      },
+      status(t) { this.els.status.textContent = t; },
+      say(key, src, onDone) {
+        if (this.key === key) return;            // zelfde stap: niet opnieuw starten
+        const v = this.els.video;
+        clearTimeout(this.timer);
+        this.key = key; this.done = false; this.onDone = onDone;
+        this.els.replay.hidden = true;
+        this.status("Amir is aan het woord…");
+        v.src = src; v.load();
+        this.play();
+      },
+      play() {
+        const v = this.els.video;
+        v.muted = false;
+        const p = v.play();
+        if (p && p.catch) p.catch(err => {
+          if (err && err.name === "NotAllowedError") {
+            this.els.tap.hidden = false;
+            this.status("Tik op de video om Amir te horen.");
+          }
+        });
+      },
+      finish(msg) {
+        clearTimeout(this.timer);
+        if (this.done) return;
+        this.done = true;
+        this.els.tap.hidden = true;
+        this.els.replay.hidden = false;
+        this.status(msg || "Jouw beurt: kies je reactie.");
+        if (this.onDone) this.onDone();
+      },
+      stop() {
+        clearTimeout(this.timer);
+        if (this.els) this.els.video.pause();
+        this.key = null; this.done = true; this.onDone = null;
+      },
+      isWaiting(key) { return !(this.key === key && this.done); }
+    };
+
+    Talker.init(document.getElementById("talker"));
+
+    function stepKey() { return "amir-" + state.step; }
 
     function playHelper() {
       const player = document.getElementById("player");
@@ -99,22 +182,25 @@
       }
     }
 
+    function enableOptions() {
+      const d = document.getElementById("dialogue");
+      d.classList.remove("waiting");
+      if (state.last !== null) return;
+      d.querySelectorAll("[data-opt]").forEach(el => { el.disabled = false; });
+    }
+
     function render() {
-      const app = document.getElementById("app");
       const s = CASE.steps[state.step];
       const answered = state.last !== null;
+      const waiting = !answered && Talker.isWaiting(stepKey());
       const o = answered ? s.options[state.last.i] : null;
-      const videoSrc = CASE.videos[state.step];
-      app.innerHTML = `
-        <div class="score">Stap ${state.step + 1} van 4 · ${CASE.title}</div>
-        <div class="scene">
-          <div class="video-wrap">
-            <video id="sceneVideo" controls playsinline autoplay src="${videoSrc}"></video>
-          </div>
-          <div class="dialogue">
+      document.getElementById("scoreLine").textContent = `Stap ${state.step + 1} van 4 · ${CASE.title}`;
+      const d = document.getElementById("dialogue");
+      d.className = "dialogue" + (waiting ? " waiting" : "");
+      d.innerHTML = `
             <div class="phase">${s.fase}</div>
             <div class="client">“${s.client}”</div>
-            ${s.options.map((opt, i) => `<button class="opt" data-opt="${i}" ${answered ? "disabled" : ""}>${opt.t}</button>`).join("")}
+            ${s.options.map((opt, i) => `<button class="opt" data-opt="${i}" ${answered || waiting ? "disabled" : ""}>${opt.t}</button>`).join("")}
             ${answered ? `
               <div class="fb ${o.q}">
                 <div class="why">${o.q === "good" ? "Goed" : o.q === "mid" ? "Matig" : "Minder goed"}</div>
@@ -122,15 +208,16 @@
               </div>
               <button class="cta" data-next="1">Volgende</button>
             ` : ""}
-          </div>
-        </div>
       `;
+      bind();
+      // Amir zegt zijn zin één keer aan het begin van de stap; bij een antwoord start hij niet opnieuw.
+      Talker.say(stepKey(), CASE.videos[state.step], enableOptions);
     }
 
     function bind() {
       document.querySelectorAll("[data-opt]").forEach(el => {
         el.onclick = () => {
-          if (state.last !== null) return;
+          if (state.last !== null || Talker.isWaiting(stepKey())) return;
           const i = Number(el.dataset.opt);
           const o = CASE.steps[state.step].options[i];
           state.last = { i };
@@ -138,25 +225,24 @@
           state.total += 1;
           playHelper();
           render();
-          bind();
         };
       });
       document.querySelectorAll("[data-next]").forEach(el => {
         el.onclick = () => {
           state.last = null;
+          document.getElementById("player").pause();
           if (state.step < 3) state.step++;
           else {
+            Talker.stop();
             document.getElementById("app").innerHTML = `<div class="scene"><h2>Klaar</h2><p>Score: ${state.score} / ${state.total}</p><button class="cta" onclick="location.reload()">Opnieuw</button></div>`;
             return;
           }
           render();
-          bind();
         };
       });
     }
 
     render();
-    bind();
   </script>
 </body>
 </html>
