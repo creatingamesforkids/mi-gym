@@ -26,6 +26,9 @@
     .fb.bad{background:var(--bad-bg);color:#7a2222;}
     .score{font-size:.82rem;color:var(--muted);text-align:right;margin-bottom:8px;}
     footer{margin-top:32px;font-size:.78rem;color:var(--muted);text-align:center;}
+    .home-link{font:600 14px system-ui,sans-serif;color:var(--accent);text-decoration:none;}
+    .home-link:hover{text-decoration:underline;}
+    .cta.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-top:8px;}
     @media (max-width:640px){.scene{flex-direction:column;}.video-wrap{flex:none;width:100%;}}
     .talk{position:relative;border-radius:12px;overflow:hidden;background:#000;line-height:0;}
     .talk video{width:100%;display:block;cursor:pointer;}
@@ -41,6 +44,7 @@
 <body>
   <div class="wrap">
     <header>
+      <p style="margin:0 0 10px"><a href="mi-oefenspel.html" class="home-link">← Home</a></p>
       <h1>Rollenspel Amir – de 4 fases</h1>
       <p class="subtitle">15 jaar, spijbelt en gamed veel. Oefen engageren, focussen, ontlokken en plannen.</p>
     </header>
@@ -207,6 +211,7 @@
                 ${o.fb}
               </div>
               <button class="cta" data-next="1">Volgende</button>
+              <button class="cta secondary" onclick="location.href='mi-oefenspel.html'">Home</button>
             ` : ""}
       `;
       bind();
@@ -234,7 +239,7 @@
           if (state.step < 3) state.step++;
           else {
             Talker.stop();
-            document.getElementById("app").innerHTML = `<div class="scene"><h2>Klaar</h2><p>Score: ${state.score} / ${state.total}</p><button class="cta" onclick="location.reload()">Opnieuw</button></div>`;
+            document.getElementById("app").innerHTML = `<div class="scene"><h2>Klaar</h2><p>Score: ${state.score} / ${state.total}</p><button class="cta" onclick="location.reload()">Opnieuw</button><button class="cta secondary" onclick="location.href='mi-oefenspel.html'">Home</button></div>`;
             return;
           }
           render();

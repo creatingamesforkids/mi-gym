@@ -39,9 +39,19 @@
     .brand { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-family: ui-sans-serif, system-ui, sans-serif; }
     h1 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin: 4px 0 0; font-weight: 600; }
     .hud {
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center;
       font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px;
     }
+    button.home {
+      font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+      background: var(--paper); border: 1px solid var(--line); color: var(--accent);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    button.home:hover { background: #fff; }
+    .fb-extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,.08); }
+    .fb-extra p { margin: 0 0 10px; }
+    .fb-extra p:last-child { margin-bottom: 0; }
+    .fb-extra strong { display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
     .pill {
       background: var(--paper); border: 1px solid var(--line);
       padding: 6px 10px; border-radius: 999px;
@@ -127,6 +137,7 @@
         <h1>MI-Gym</h1>
       </div>
       <div class="hud">
+        <button type="button" class="home" id="btn-home" data-home="1" hidden>Home</button>
         <div class="pill" id="hud-case">Start</div>
         <div class="pill" id="hud-score">Score 0</div>
       </div>
@@ -459,11 +470,10 @@
     }
 
     function updateHud() {
-      const totalSteps = CASES.reduce((n, c) => n + c.steps.length, 0);
-      const done = state.screen === "home" ? 0 : (state.caseIndex * 2 + state.step + (state.last ? 1 : 0));
       const fase = (state.screen === "play" && currentCase().steps[state.step]) ? currentCase().steps[state.step].fase.split("·")[0].trim() : "";
       $("#hud-case").textContent = state.screen === "home" ? "Start" : (state.screen === "end" ? "Afronding" : (fase || "Gesprek"));
       $("#hud-score").textContent = "Score " + state.scores.s;
+      $("#btn-home").hidden = state.screen === "home";
     }
 
     function render() {
@@ -513,9 +523,7 @@
       const s = currentStep();
       let html = `
         <div class="kicker">${c.title} · ${s.fase}</div>
-        <p class="meta">${c.who}</p>
         ${c.videos ? `<div class="scene"><div id="talkSlot"></div><p class="client">“${s.client}”</p></div>` : `<p class="client">“${s.client}”</p>`}
-        <p class="meta"><strong>${s.doel}</strong> ${s.hint}</p>
       `;
       if (!state.last) {
         const waiting = !!c.videos && Talker.isWaiting(c.id + "-" + state.step);
@@ -526,7 +534,14 @@
           const mark = i === state.last.i ? (opt.q === "good" ? " ✓" : opt.q === "mid" ? " ~" : " ×") : "";
           return `<button class="opt" disabled>${opt.t}${mark}</button>`;
         }).join("");
-        html += `<div class="fb ${o.q}"><div class="tag">${o.q === "good" ? "Sterke MI-zet" : o.q === "mid" ? "Half op koers" : "Righting reflex / valkuil"}</div>${o.fb}</div>`;
+        html += `<div class="fb ${o.q}"><div class="tag">${o.q === "good" ? "Sterke MI-zet" : o.q === "mid" ? "Half op koers" : "Righting reflex / valkuil"}</div>
+          <p style="margin:0">${o.fb}</p>
+          <div class="fb-extra">
+            <p><strong>Wat deze fase vraagt</strong>${s.doel}</p>
+            <p><strong>Let hierop</strong>${s.hint}</p>
+            <p><strong>De cliënt</strong>${c.who}</p>
+          </div>
+        </div>`;
         html += `<div class="row"><button class="cta" data-next="1">Volgende</button></div>`;
       }
       return html;
