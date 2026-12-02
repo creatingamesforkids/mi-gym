@@ -48,6 +48,7 @@
       padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
     button.home:hover { background: #fff; }
+    .fb-follow { margin: 12px 0 0; }
     .fb-extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,.08); }
     .fb-extra p { margin: 0 0 10px; }
     .fb-extra p:last-child { margin-bottom: 0; }
@@ -163,15 +164,15 @@
         steps: [
           {
             fase: "Engageren",
-            doel: "Contact, veiligheid, acceptatie. Nog geen plan. Non-verbaal denk je: open houding, geen verhoor.",
+            doel: "Contact, veiligheid, acceptatie. Weerstand erkennen, autonomie geven, en met een open vraag uitnodigen wat híj zelf zou willen. Nog geen plan.",
             client: "Wéér zo’n gesprek. School kan me niks schelen.",
-            hint: "Hij voelt zich aangevallen. Eerst relatie. Geen waarom-vraag, geen regie overnemen.",
+            hint: "Hij voelt zich aangevallen. Eerst relatie en autonomie, dan vragen wat hij zelf wil. Geen waarom-vraag, geen regie overnemen.",
             video: "amir1-fase.mp4",
             options: [
-              { t: "Waarom spijbel je dan als je later iets cools wilt worden?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
-                fb: "Valkuil uit de les: de waarom-vraag klinkt als verwijt. Hij klapt dicht. Beter: ‘Wat maakt school nu zo zwaar?’" },
-              { t: "Ik hoor dat je er niet op zit te wachten. Snap ik. Jij bepaalt wat je deelt. Hoe is het voor je om hier te zitten?", q: "good", pts: {en:3,fo:0,on:1,pl:0,s:9},
-                fb: "Engageren volgens de rubric: welkom, veiligheid, autonomie. Open vraag zonder druk. Goede start voor de opname." },
+              { t: "Waarom kan school je niks schelen, terwijl je cijfers zakken?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Valkuil uit de les: de waarom-vraag klinkt als verwijt. Hij klapt dicht. Erken eerst dat hij er niet op zit te wachten, en vraag wat hij zelf wél zou willen." },
+              { t: "Ik hoor dat je hier niet op zit te wachten. Snap ik. Jij bepaalt wat je deelt. School kan je niks schelen. Wat zou jij zelf wél willen, als het aan jou lag?", q: "good", pts: {en:3,fo:0,on:1,pl:0,s:9},
+                fb: "Engageren: je erkent de weerstand, geeft autonomie terug, en vraagt open naar wat híj zelf zou willen. Zo kan hij zelf over zijn droom beginnen, zonder druk." },
               { t: "Laten we meteen afspreken dat je voortaan naar alle lessen gaat.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
                 fb: "Regie overnemen en te vroeg plannen. Stap 1 is contact, geen contract." },
               { t: "Vervelend voor je moeder. Zij belt steeds omdat ze zich zorgen maakt.", q: "mid", pts: {en:1,fo:0,on:0,pl:0,s:3},
@@ -179,16 +180,16 @@
             ]
           },
           {
-            fase: "Focussen",
-            doel: "Samen bepalen waar het gesprek over gaat. Onderzoek welk leefgebied wringt. Open vragen + reflectie.",
+            fase: "Focussen · droom en hoe het nu gaat",
+            doel: "Je weerspiegelt wat hij inbrengt (droom, school, label) en vraagt hoe híj de spanning ziet tussen die droom en hoe het nu gaat. Samen de richting, niet jij die ‘spijbelen’ kiest.",
             client: "Game designer, dát zou cool zijn. School is alleen saai en ze zeuren. Thuis zeggen ze dat ik lui ben.",
-            hint: "Er zijn meerdere onderwerpen. Kies samen een focus, vul hem niet in.",
+            hint: "Er liggen drie onderwerpen. Vul hem niet in en spring niet naar thuis. Vraag hoe hij droom en nu bij elkaar ziet.",
             video: "amir2-fase.mp4",
             options: [
               { t: "We gaan het over je spijbelen hebben, want daar ligt het probleem.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
-                fb: "Jij kiest het doel. Rubric stap 2: je bepaalt samen waar het gesprek over gaat." },
-              { t: "Ik hoor game designer, saaie school en het label lui. Wat zou dit gesprek voor jou nuttig maken?", q: "good", pts: {en:1,fo:3,on:1,pl:0,s:9},
-                fb: "Letterlijk de leszin bij focussen: wat zou het gesprek nu nuttig maken? Reflectie + richting samen." },
+                fb: "Jij kiest het doel. Focussen: je houdt wat híj inbrengt op tafel en vraagt hoe hij dat zelf ziet." },
+              { t: "Ik hoor game designer, saaie school en het label ‘lui’. Als je naar die droom kijkt, en naar hoe het nu gaat: wat zie je dan?", q: "good", pts: {en:1,fo:3,on:1,pl:0,s:9},
+                fb: "Je legt zijn drie punten terug en vraagt hoe hij droom en nu bij elkaar ziet. Zo bepaal je samen de focus, zonder het onderwerp voor hem te kiezen." },
               { t: "Hoe is het thuis? Ik hoorde dat je moeder zich zorgen maakt.", q: "mid", pts: {en:0,fo:1,on:0,pl:0,s:2},
                 fb: "Valkuil doorvragen uit de les: je springt naar een ander eiland. Eerst afronden wat hij zelf inbrengt." },
               { t: "School is inderdaad vaak saai. Laten we het daar verder niet over hebben.", q: "mid", pts: {en:1,fo:0,on:0,pl:0,s:2},
@@ -220,8 +221,8 @@
             options: [
               { t: "Je moeder heeft gelijk: zonder diploma kom je niet ver. Dat zie je toch ook?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
                 fb: "Righting reflex en de stem van zijn moeder. Jij noemt de reden, dus hij verdedigt zijn eigen kant. Laat hem de voordelen zelf zeggen." },
-              { t: "Stel dat het op school wél beter zou gaan. Wat zou dat jou opleveren?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
-                fb: "Open vraag naar de voordelen van verandering, voor hém. Hij hoort zichzelf redenen noemen, en dat vergroot het waarom." },
+              { t: "Eigen games maken, dát is wat jij erin ziet. Stel dat school daarbij ging helpen: wat zou dat jou opleveren?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Je bevestigt zijn wens en vraagt naar de voordelen van verandering, voor hém. Hij hoort zichzelf redenen noemen, en dat vergroot het waarom." },
               { t: "Je wilt je eigen games maken, en daar heb je een diploma voor nodig.", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:5},
                 fb: "Een nette reflectie, maar daarna blijft het stil liggen. Een open vraag erachteraan (‘wat zou het jou opleveren?’) laat hem zelf redenen noemen." },
               { t: "Dus je moet eerst je diploma halen. Hoe ga je dat dan aanpakken?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
@@ -678,6 +679,22 @@
 
     function currentCase() { return CASES[state.caseIndex]; }
     function currentStep() { return currentCase().steps[state.step]; }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function bestOption(s) {
+      return s.options.reduce((a, b) => {
+        const score = o => (o.pts && typeof o.pts.s === "number") ? o.pts.s : (o.q === "good" ? 9 : o.q === "mid" ? 3 : 0);
+        return score(b) > score(a) ? b : a;
+      });
+    }
+    // Bij een mindere keuze loopt de casus toch verder met de volgende zin van de cliënt.
+    // Zeg dan kort vanuit welke (sterke) reactie die zin volgt, zodat het gesprek logisch blijft.
+    function followHtml(s, chosen, hasNext) {
+      const best = bestOption(s);
+      if (!hasNext || chosen === best) return "";
+      return `<p class="fb-follow">Het gesprek gaat verder alsof je zei: “${escapeHtml(best.t)}”</p>`;
+    }
 
     function viewStep() {
       const c = currentCase();
@@ -697,6 +714,7 @@
         }).join("");
         html += `<div class="fb ${o.q}"><div class="tag">${o.q === "good" ? "Sterke MI-zet" : o.q === "mid" ? "Half op koers" : "Righting reflex / valkuil"}</div>
           <p style="margin:0">${o.fb}</p>
+          ${followHtml(s, o, state.step < c.steps.length - 1)}
           <div class="fb-extra">
             <p><strong>Wat deze fase vraagt</strong>${s.doel}</p>
             <p><strong>Let hierop</strong>${s.hint}</p>

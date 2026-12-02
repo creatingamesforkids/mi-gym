@@ -44,6 +44,7 @@
     .back-btn{font:600 13px/1 system-ui,-apple-system,sans-serif;background:var(--paper);border:1px solid var(--line);color:var(--accent);padding:7px 12px;border-radius:999px;cursor:pointer;}
     .back-btn:hover{background:#fff;}
     .back-btn[hidden]{display:none;}
+    .fb-follow{margin:12px 0 0;}
     .fb-extra{margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.08);font-size:.92rem;}
     .fb-extra p{margin:0 0 8px;}
     .fb-extra strong{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;}
@@ -73,30 +74,30 @@
   <script>
     const CASE = {
       title: "Amir · school",
-      helperAudios: ["helper1.mp3","helper2.mp3","helper3.mp3"],
+      helperAudios: [null, null, "helper3.mp3"],
       steps: [
         {
           fase: "Engageren",
-          doel: "Contact, veiligheid, acceptatie. Nog geen plan.",
-          hint: "Hij voelt zich aangevallen. Eerst relatie. Geen waarom-vraag, geen regie overnemen.",
+          doel: "Contact, veiligheid, acceptatie. Weerstand erkennen, autonomie geven, en met een open vraag uitnodigen wat híj zelf zou willen. Nog geen plan.",
+          hint: "Hij voelt zich aangevallen. Eerst relatie en autonomie, dan vragen wat hij zelf wil. Geen waarom-vraag, geen regie overnemen.",
           video: "amir1-fase.mp4",
           client: "Wéér zo’n gesprek. School kan me niks schelen.",
           options: [
-            { t: "Waarom spijbel je dan als je later iets cools wilt worden?", q: "bad", fb: "De waarom-vraag klinkt als verwijt en activeert reactance. Bij adolescenten is weerstand vaak normaal. Beter: erken de weerstand en geef autonomie." },
-            { t: "Ik hoor dat je hier niet op zit te wachten. Dat snap ik. Jij bepaalt wat je deelt. Hoe is het voor jou om hier te zitten?", q: "good", fb: "Goed: je toont acceptatie en geeft autonomie terug. Relatie en veiligheid eerst, voordat je over school of gamen praat." },
+            { t: "Waarom kan school je niks schelen, terwijl je cijfers zakken?", q: "bad", fb: "De waarom-vraag klinkt als verwijt en activeert reactance. Bij adolescenten is weerstand vaak normaal. Erken eerst dat hij er niet op zit te wachten, en vraag wat hij zelf wél zou willen." },
+            { t: "Ik hoor dat je hier niet op zit te wachten. Snap ik. Jij bepaalt wat je deelt. School kan je niks schelen. Wat zou jij zelf wél willen, als het aan jou lag?", q: "good", fb: "Je erkent de weerstand, geeft autonomie terug, en vraagt open naar wat híj zelf zou willen. Zo kan hij zelf over zijn droom beginnen, zonder druk." },
             { t: "Laten we meteen afspreken dat je voortaan naar alle lessen gaat.", q: "bad", fb: "Te vroeg plannen en regie overnemen. Dat botst met de autonomiebehoefte van een 15-jarige." },
             { t: "Vervelend voor je moeder. Zij belt steeds omdat ze zich zorgen maakt.", q: "mid", fb: "Je praat over hem via moeder. Werk eerst aan de relatie met Amir zelf." }
           ]
         },
         {
-          fase: "Focussen",
-          doel: "Samen bepalen waar het gesprek over gaat. Open vragen + reflectie.",
-          hint: "Er zijn meerdere onderwerpen. Kies samen een focus, vul hem niet in.",
+          fase: "Focussen · droom en hoe het nu gaat",
+          doel: "Je weerspiegelt wat hij inbrengt (droom, school, label) en vraagt hoe híj de spanning ziet tussen die droom en hoe het nu gaat. Samen de richting, niet jij die ‘spijbelen’ kiest.",
+          hint: "Er liggen drie onderwerpen. Vul hem niet in en spring niet naar thuis. Vraag hoe hij droom en nu bij elkaar ziet.",
           video: "amir2-fase.mp4",
           client: "Game designer, dát zou cool zijn. School is alleen saai en ze zeuren. Thuis zeggen ze dat ik lui ben.",
           options: [
-            { t: "We gaan het over je spijbelen hebben, want daar ligt het probleem.", q: "bad", fb: "Jij bepaalt het doel. Samen focussen: wat zou dit gesprek voor hém nuttig maken?" },
-            { t: "Ik hoor game designer, saaie school en het label ‘lui’. Wat zou dit gesprek voor jou nuttig maken?", q: "good", fb: "Goed: reflectie + samen de richting bepalen. Hij houdt de regie over het onderwerp." },
+            { t: "We gaan het over je spijbelen hebben, want daar ligt het probleem.", q: "bad", fb: "Jij bepaalt het doel. Focussen: je houdt wat híj inbrengt op tafel en vraagt hoe hij dat zelf ziet." },
+            { t: "Ik hoor game designer, saaie school en het label ‘lui’. Als je naar die droom kijkt, en naar hoe het nu gaat: wat zie je dan?", q: "good", fb: "Je legt zijn drie punten terug en vraagt hoe hij droom en nu bij elkaar ziet. Zo bepaal je samen de focus, zonder het onderwerp voor hem te kiezen." },
             { t: "Hoe is het thuis? Ik hoorde dat je moeder zich zorgen maakt.", q: "mid", fb: "Je springt naar een ander onderwerp. Eerst afronden wat hij zelf inbrengt." },
             { t: "School is inderdaad vaak saai. Laten we het daar verder niet over hebben.", q: "mid", fb: "Je kiest partij. Houd beide kanten (school én droom) op tafel." }
           ]
@@ -126,8 +127,8 @@
           options: [
             { t: "Je moeder heeft gelijk: zonder diploma kom je niet ver. Dat zie je toch ook?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
               fb: "Righting reflex en de stem van zijn moeder. Jij noemt de reden, dus hij verdedigt zijn eigen kant. Laat hem de voordelen zelf zeggen." },
-            { t: "Stel dat het op school wél beter zou gaan. Wat zou dat jou opleveren?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
-              fb: "Open vraag naar de voordelen van verandering, voor hém. Hij hoort zichzelf redenen noemen, en dat vergroot het waarom." },
+            { t: "Eigen games maken, dát is wat jij erin ziet. Stel dat school daarbij ging helpen: wat zou dat jou opleveren?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+              fb: "Je bevestigt zijn wens en vraagt naar de voordelen van verandering, voor hém. Hij hoort zichzelf redenen noemen, en dat vergroot het waarom." },
             { t: "Je wilt je eigen games maken, en daar heb je een diploma voor nodig.", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:5},
               fb: "Een nette reflectie, maar daarna blijft het stil liggen. Een open vraag erachteraan (‘wat zou het jou opleveren?’) laat hem zelf redenen noemen." },
             { t: "Dus je moet eerst je diploma halen. Hoe ga je dat dan aanpakken?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
@@ -350,6 +351,21 @@
       }
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function bestOption(s) {
+      return s.options.reduce((a, b) => {
+        const score = o => (o.pts && typeof o.pts.s === "number") ? o.pts.s : (o.q === "good" ? 9 : o.q === "mid" ? 3 : 0);
+        return score(b) > score(a) ? b : a;
+      });
+    }
+    function followHtml(s, chosen, hasNext) {
+      const best = bestOption(s);
+      if (!hasNext || chosen === best) return "";
+      return `<p class="fb-follow">Het gesprek gaat verder alsof je zei: “${escapeHtml(best.t)}”</p>`;
+    }
+
     function enableOptions() {
       const d = document.getElementById("dialogue");
       d.classList.remove("waiting");
@@ -421,6 +437,7 @@
               <div class="fb ${o.q}">
                 <div class="why">${o.q === "good" ? "Goed" : o.q === "mid" ? "Matig" : "Minder goed"}</div>
                 ${o.fb}
+                ${followHtml(s, o, state.step < CASE.steps.length - 1)}
                 <div class="fb-extra">
                   <p><strong>Wat deze stap vraagt</strong>${s.doel}</p>
                   <p><strong>Let hierop</strong>${s.hint}</p>
