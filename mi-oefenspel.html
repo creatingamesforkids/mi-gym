@@ -137,6 +137,7 @@
         <h1>MI-Gym</h1>
       </div>
       <div class="hud">
+        <button type="button" class="home" id="btn-back" hidden title="Maak je laatste keuze ongedaan">← Stap terug</button>
         <button type="button" class="home" id="btn-home" data-home="1" hidden>Home</button>
         <div class="pill" id="hud-case">Start</div>
         <div class="pill" id="hud-score">Score 0</div>
@@ -157,14 +158,15 @@
       {
         id: "amir",
         title: "Casus 1 · Amir · school",
-        videos: ["amir1-fase.mp4", "amir2-fase.mp4", "amir3-fase.mp4", "amir4-fase.mp4"],
+        talker: true,
         who: "Amir, 15 jaar. Derde klas. Cijfers zakken, spijbelt, gamed veel. Moeder maakt zich zorgen. Hij wordt snel boos als je hem aanspreekt. Fase van verandering: vooral erkenning + begin van verkenning (school kan hem niks schelen, wél ‘iets cools’ later).",
         steps: [
           {
-            fase: "Stap 1 · Engageren",
+            fase: "Engageren",
             doel: "Contact, veiligheid, acceptatie. Nog geen plan. Non-verbaal denk je: open houding, geen verhoor.",
             client: "Wéér zo’n gesprek. School kan me niks schelen.",
             hint: "Hij voelt zich aangevallen. Eerst relatie. Geen waarom-vraag, geen regie overnemen.",
+            video: "amir1-fase.mp4",
             options: [
               { t: "Waarom spijbel je dan als je later iets cools wilt worden?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
                 fb: "Valkuil uit de les: de waarom-vraag klinkt als verwijt. Hij klapt dicht. Beter: ‘Wat maakt school nu zo zwaar?’" },
@@ -177,10 +179,11 @@
             ]
           },
           {
-            fase: "Stap 2 · Focussen",
+            fase: "Focussen",
             doel: "Samen bepalen waar het gesprek over gaat. Onderzoek welk leefgebied wringt. Open vragen + reflectie.",
             client: "Game designer, dát zou cool zijn. School is alleen saai en ze zeuren. Thuis zeggen ze dat ik lui ben.",
             hint: "Er zijn meerdere onderwerpen. Kies samen een focus, vul hem niet in.",
+            video: "amir2-fase.mp4",
             options: [
               { t: "We gaan het over je spijbelen hebben, want daar ligt het probleem.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
                 fb: "Jij kiest het doel. Rubric stap 2: je bepaalt samen waar het gesprek over gaat." },
@@ -193,33 +196,147 @@
             ]
           },
           {
-            fase: "Stap 3 · Ontlokken",
-            doel: "Verandertaal: voor/naden, terug- en vooruitkijken, wensen, vertrouwen. Bevestig probleemherkenning. LSD + reflectie.",
+            fase: "Ontlokken · twijfel en wens reflecteren",
+            doel: "Verandertaal herkennen en versterken. Hij zegt twee dingen tegelijk: ‘zo kom ik nergens’ (verandertaal) en ‘ik ben niet goed genoeg’ (twijfel). Reflecteer beide kanten en vraag naar de wens erachter.",
             client: "Als ik zo doorga, kom ik nergens. Alleen… ik ben vast niet goed genoeg voor game design. En zonder gamen val ik in slaap van verveling.",
             hint: "Ambivalentie. Pak de change talk (‘nergens komen’) en het twijfelende kunnen. Niet duwen naar stoppen met gamen.",
+            video: "amir3-fase.mp4",
             options: [
               { t: "Dan moet je gewoon minder gamen en je best doen op school. Anders wordt designer niks.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
-                fb: "Oplossing + oordeel. Verandertaal stopt. Righting reflex." },
-              { t: "Een deel van jou ziet: zo kom ik nergens. En een deel twijfelt of je het kunt. Wat zou game designer voor jou betekenen, over vijf jaar?", q: "good", pts: {en:1,fo:0,on:3,pl:0,s:9},
-                fb: "Dubbele reflectie + vooruitkijken. Dat vraagt de rubric: wensen, positieve uitspraken, eigen motivatie." },
-              { t: "Wanneer is het je eerder gelukt om iets vol te houden dat lastig was?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:8},
-                fb: "Lesvoorbeeld bij ontlokken: eerder gelukt gedrag. Versterkt vertrouwen in eigen kunnen (rubric)." },
+                fb: "Oplossing + oordeel. Righting reflex: jij pleit voor verandering, dus hij gaat ertegenin. De verandertaal stopt." },
+              { t: "Een deel van jou ziet: zo kom ik nergens. Een ander deel twijfelt of je het kunt. Wat zou game designer voor jou betekenen over vijf jaar?", q: "good", pts: {en:1,fo:0,on:3,pl:0,s:9},
+                fb: "Dubbele reflectie + vooruitkijken. Je erkent de twijfel en de verandertaal en vraagt naar zijn wens, zonder de droom af te pakken. Gamen vult nu competentie en autonomie die school niet geeft." },
+              { t: "Wanneer is het je eerder gelukt om iets vol te houden dat lastig was?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:4},
+                fb: "Goede vraag, maar nog te vroeg. Hij twijfelt net aan zichzelf en jij gaat al zoeken naar kracht. Erken eerst de twijfel en vergroot het waarom. Bewaar deze vraag voor het onderdeel ‘uitzonderingen’ (stap 6)." },
               { t: "Waarom denk je dat je niet goed genoeg bent?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:2},
-                fb: "Weer waarom. Voelt als bewijs leveren. Beter: ‘Wat maakt dat je daaraan twijfelt?’ of een reflectie." }
+                fb: "Weer een waarom-vraag. Die voelt als bewijs leveren. Beter een reflectie of: ‘Wat maakt dat je daaraan twijfelt?’" }
             ]
           },
           {
-            fase: "Stap 4 · Plannen",
-            doel: "Híj noemt kleine stappen. Jij ondersteunt. Afronden: samenvatten, evalueren, passend afsluiten.",
+            fase: "Ontlokken · voordelen van veranderen",
+            doel: "Het waarom groter maken: laat Amir zelf de voordelen van verandering benoemen. Nog geen plan, nog geen ‘hoe’.",
+            client: "Dan maak ik mijn eigen games. Dat is het enige waar ik echt wat in zie. Maar daar heb je volgens mijn moeder eerst je diploma voor nodig.",
+            hint: "Hij noemt een wens (games maken) en een noodzaak (diploma, maar dat is de stem van zijn moeder). Vraag wat verandering hém oplevert. Noem de voordelen niet zelf.",
+            options: [
+              { t: "Je moeder heeft gelijk: zonder diploma kom je niet ver. Dat zie je toch ook?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Righting reflex en de stem van zijn moeder. Jij noemt de reden, dus hij verdedigt zijn eigen kant. Laat hem de voordelen zelf zeggen." },
+              { t: "Stel dat het op school wél beter zou gaan. Wat zou dat jou opleveren?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Open vraag naar de voordelen van verandering, voor hém. Hij hoort zichzelf redenen noemen, en dat vergroot het waarom." },
+              { t: "Je wilt je eigen games maken, en daar heb je een diploma voor nodig.", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:5},
+                fb: "Een nette reflectie, maar daarna blijft het stil liggen. Een open vraag erachteraan (‘wat zou het jou opleveren?’) laat hem zelf redenen noemen." },
+              { t: "Dus je moet eerst je diploma halen. Hoe ga je dat dan aanpakken?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Te vroeg naar het ‘hoe’. Het waarom is nog niet groot genoeg. Daardoor voelt een plan als druk." }
+            ]
+          },
+          {
+            fase: "Ontlokken · nadelen van niets veranderen",
+            doel: "Nadelen van de status quo laten benoemen: wat kost het hem als alles blijft zoals nu? Zacht en nieuwsgierig, zonder te dreigen.",
+            client: "Nou… dan zou het thuis rustiger zijn. Mijn moeder begint nu elke avond over gamen en school. En ik denk dat ik dan gewoon door kan naar het volgende jaar.",
+            hint: "Hij noemde voordelen (rust thuis, doorgaan). Bevestig dat kort en vraag dan wat er gebeurt als het blijft zoals nu. Laat hém het nadeel noemen. Schrikbeelden schetsen werkt averechts.",
+            options: [
+              { t: "Als je zo doorgaat, blijf je zitten en heb je straks geen diploma. Wil je dat?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Dreigen met gevolgen is de righting reflex in actie. Jij noemt het nadeel, dus hij gaat het bagatelliseren. Laat hem het zelf zeggen." },
+              { t: "Meer rust thuis en gewoon door naar het volgende jaar. Stel dat alles blijft zoals nu: wat zou je daar over een jaar van merken?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Je bevestigt de voordelen die hij noemde en vraagt vooruitkijkend naar de nadelen van niets veranderen. Open, zonder oordeel, en het antwoord is van hem." },
+              { t: "Wat zouden we kunnen doen om het thuis rustiger te maken?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Je springt naar oplossingen (‘hoe’) voordat hij heeft verwoord wat niets veranderen hem kost." },
+              { t: "Waarom begint je moeder daar elke avond over?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:2},
+                fb: "Waarom-vraag, en je praat via zijn moeder. Vraag liever hoe het voor hém zou zijn als alles blijft zoals nu." }
+            ]
+          },
+          {
+            fase: "Ontlokken · uitzonderingen: wanneer gaat het al beter?",
+            doel: "Kans op succes vergroten: onderzoek eerst waar het al beter gaat. Welke vakken of momenten? Zo ziet hij zelf dat het kan, voordat je het over een plan hebt.",
+            client: "Dan blijf ik gewoon zitten, denk ik. Mijn vrienden gaan door en ik zit straks in een andere klas. Dat is echt balen. En thuis blijft het zeuren.",
+            hint: "Hij noemde zelf een nadeel van niets doen (blijven zitten, vrienden kwijt). Erken dat en zoek dan de lichtpuntjes. Wanneer gaat het nu al wél beter?",
+            options: [
+              { t: "Dan moet je dus gewoon minder gamen, dan lukt het wel.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Advies en righting reflex. Je verbindt het verlies aan een oplossing die jij kiest. Hij hoort controle en haakt af." },
+              { t: "Je wilt niet blijven zitten terwijl je vrienden doorgaan. Zijn er vakken of momenten waarop het nu al beter gaat?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Reflectie van zijn nadeel + vraag naar uitzonderingen. Je zoekt wat al werkt. Dat maakt de kans op succes groter en laat hem merken dat hij het kan." },
+              { t: "Welke vakken vind je het ergst?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:3},
+                fb: "Je blijft bij het probleem. Dat voedt de sustain talk. Vraag juist naar wat al beter gaat." },
+              { t: "Wat ga je daar dan aan doen?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Te vroeg naar het ‘hoe’. Eerst ontdekken waar het al wél lukt." }
+            ]
+          },
+          {
+            fase: "Ontlokken · uitdiepen wat al werkt",
+            doel: "Uitdiepen wat al werkt, zodat hij zelf ziet wat hij kan: vertrouwen in eigen kunnen. Nog niet vertalen naar ‘de rest’.",
+            client: "Bij tekenen eigenlijk wel. En ICT ook, daar mag je gewoon zelf iets maken. De docent zeurt niet en ik ben er altijd op tijd.",
+            hint: "Hij noemt twee vakken. Dus niet meteen: ‘doe dat ook bij wiskunde’. Vraag wat hij daar anders doet en wat dat over hem zegt. Bevestig zijn kracht.",
+            options: [
+              { t: "Dan ga je bij wiskunde en Nederlands gewoon hetzelfde doen. Zelfde aanpak.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Je plakt jouw oplossing op zijn uitzondering. Zijn kracht wordt een opdracht. Ontlokken stopt." },
+              { t: "Bij tekenen en ICT ben je er altijd op tijd en mag je zelf iets maken. Wat doe jij daar anders dan bij de andere vakken?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Je vat zijn uitzondering samen en vraagt wat hij zelf doet. Hij hoort zichzelf iets goeds zeggen over eigen gedrag." },
+              { t: "Dat klinkt alsof je best kunt volhouden als iets je aanspreekt. Hoe doe je dat dan?", q: "good", pts: {en:0,fo:0,on:2,pl:0,s:7},
+                fb: "Je bevestigt zijn kracht en vraagt hoe hij dat doet. Dat versterkt zijn vertrouwen. Iets minder concreet dan vragen wat hij daar anders doet." },
+              { t: "Waarom lukt dat bij die vakken wel en bij de rest niet?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:2},
+                fb: "Waarom-vraag, en het klinkt als verwijt over de rest. Vraag liever wat hij daar zelf anders doet." }
+            ]
+          },
+          {
+            fase: "Ontlokken · schaalvraag belang",
+            doel: "Schaalvraag belang: hoe belangrijk is verandering voor hem? Vraag waarom het geen lager cijfer is, zodat hij zijn eigen redenen noemt. Nog geen plan.",
+            client: "Dan doe ik gewoon mee. Ik zit niet de hele tijd op mijn telefoon. Dus als ik wil, kan ik het wel, denk ik.",
+            hint: "‘Als ik wil, kan ik het wel’ is verandertaal over kunnen. Bevestig dat. Vraag bij de schaal waarom het cijfer niet lager is. Níet waarom het geen 10 is, want dat lokt argumenten tegen verandering uit.",
+            options: [
+              { t: "Dus je kunt het wel. Dan hoef je alleen maar te willen. Waarom doe je het dan niet gewoon?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Waarom-vraag met een verwijt. Jij maakt van zijn kunnen een verplichting. Hij gaat zich verdedigen." },
+              { t: "Als je wilt, kun je het dus wel. Op een schaal van 0 tot 10: hoe belangrijk is het voor jou dat het op school beter gaat? En waarom is het geen lager cijfer?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Je bevestigt zijn kunnen en vraagt naar het belang. ‘Waarom niet lager?’ laat hem zijn eigen redenen noemen. Dat is precies het waarom vergroten." },
+              { t: "Op een schaal van 0 tot 10: hoe belangrijk is het voor jou dat het op school beter gaat? En waarom is het geen 10?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:3},
+                fb: "Bijna. ‘Waarom geen 10?’ lokt juist redenen tegen verandering uit. Vraag waarom het cijfer niet lager is." },
+              { t: "Goed dat je dat inziet. Zullen we meteen een plan maken?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Te vroeg naar het ‘hoe’. Het belang voor hém is nog niet verkend." }
+            ]
+          },
+          {
+            fase: "Ontlokken · schaalvraag vertrouwen",
+            doel: "Schaalvraag vertrouwen: hoe zeker is hij dat het lukt? Wat maakt het cijfer niet lager? Zo vergroot je zijn zelfvertrouwen voordat je naar acties gaat.",
+            client: "Een 6, denk ik. Niet lager, want ik wil niet blijven zitten en ik wil echt iets met games. Maar geen 8, want school blijft saai.",
+            hint: "Hij gaf zelf twee redenen voor een 6. Geef die kort terug in zijn eigen woorden. De sustain talk (‘school blijft saai’) hoef je niet te bestrijden. Vraag dan naar vertrouwen.",
+            options: [
+              { t: "Een 6 is nog te laag. Dat moet minimaal een 8 worden, vind je ook niet?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Jij bepaalt het gewenste cijfer. Dat is regie overnemen en duwen. Hij gaat zijn 6 verdedigen." },
+              { t: "Een 6, niet lager, omdat je niet wilt blijven zitten en echt iets met games wilt. Hoe zeker ben je dat het je zou lukken, van 0 tot 10? En wat maakt dat het geen lager cijfer is?", q: "good", pts: {en:0,fo:0,on:3,pl:0,s:9},
+                fb: "Je geeft zijn redenen terug in zijn eigen woorden en vraagt dan naar vertrouwen. ‘Wat maakt dat het geen lager cijfer is?’ laat hem zelf zijn kracht verwoorden." },
+              { t: "School blijft saai, daar heb je gelijk in. Wat zou school minder saai maken?", q: "mid", pts: {en:0,fo:0,on:1,pl:0,s:3},
+                fb: "Je geeft sustain talk te veel ruimte en gaat zoeken naar oplossingen. Eerst zijn vertrouwen verkennen." },
+              { t: "Een 6 is prima. Dan gaan we nu je eerste stap kiezen.", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Je slaat het vertrouwen over en gaat meteen naar het ‘hoe’. Hij heeft nog niet gezegd wat hem zou helpen." }
+            ]
+          },
+          {
+            fase: "Naar plannen · samenvatten en toestemming vragen",
+            doel: "Pas nu, als het waarom groot genoeg is, naar het ‘hoe’. Eerst samenvatten met zijn eigen verandertaal, dan toestemming vragen om over een eerste stap na te denken. Jij stelt niets voor.",
+            client: "Een 4, denk ik. Niet lager, want bij tekenen en ICT lukt het gewoon. Voor de rest weet ik het niet.",
+            hint: "Gebruik zijn eigen zinnen: eigen games maken, niet blijven zitten, rust thuis, bij tekenen en ICT lukt het al. Vraag dan of hij nu over een eerste stap wil praten. ‘Nog niet’ mag.",
+            options: [
+              { t: "Prima. Mijn voorstel: vanaf maandag ga je naar alle lessen en ik bel je moeder dat het goed komt.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
+                fb: "Jij maakt het plan, en dat is groot. Zo gooi je het opgebouwde waarom weg. De stappen moeten van hem komen." },
+              { t: "Ik vat even samen wat ik hoor: je wilt je eigen games maken, je wilt niet blijven zitten terwijl je vrienden doorgaan, en thuis zou het rustiger zijn. Bij tekenen en ICT lukt het je al. Klopt dat? Wil je nu bedenken wat een eerste kleine stap zou kunnen zijn, of liever nog niet?", q: "good", pts: {en:0,fo:0,on:1,pl:2,s:9},
+                fb: "Samenvatting met zijn eigen redenen, en daarna toestemming vragen voor het ‘hoe’. Hij mag ook ‘nog niet’ zeggen. Zo blijft hij eigenaar van het tempo." },
+              { t: "Een 4 is al aardig. Wat is dan je plan?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:3},
+                fb: "Je gaat zonder samenvatting en zonder toestemming naar het plan. ‘Je plan’ klinkt als een afrekening." },
+              { t: "Goed gesprek. Dan stoppen we hier voor vandaag.", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
+                fb: "Je sluit af op het moment dat de verandertaal er ligt. Samenvatten en vragen of hij nu iets wil doen is dan een gemiste kans." }
+            ]
+          },
+          {
+            fase: "Plannen · zijn eigen kleine stap",
+            doel: "Híj noemt kleine stappen, jij ondersteunt. Moeilijk moment bespreken. Afronden: samenvatten, evalueren, passend afsluiten.",
             client: "Misschien kan ik één vak serieuzer doen. Tekenen of ICT ofzo. Maar als het saai wordt, game ik toch.",
             hint: "Kleine stap + terugvalzin. Plan van hem, plus samenvatting. Geen dwingend contract.",
+            video: "amir4-fase.mp4",
             options: [
               { t: "Top. Vanaf morgen elk huiswerk af, telefoon in de keuken, deal?", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
                 fb: "Jij maakt het plan te groot. Rubric: de cliënt vertelt hoe hij iets wil gaan doen." },
-              { t: "Ik vat samen: game design trekt je, school voelt nu zinloos, en één vak serieuzer is een eerste idee. Wat wordt je volgende kleine stap, en wat doe je als gamen weer wint?", q: "good", pts: {en:1,fo:1,on:1,pl:3,s:9},
-                fb: "Samenvatting (vaak vergeten in de les) + zijn stap + moeilijk moment. Daarna bedanken en afsluiten." },
+              { t: "Dat idee komt van jou: één vak serieuzer. Wat zou een eerste kleine stap zijn, deze week nog? En wat doe je als gamen weer wint?", q: "good", pts: {en:1,fo:1,on:1,pl:3,s:9},
+                fb: "Zijn eigen idee, een kleine stap en een moeilijk moment. Hij blijft eigenaar. Rond daarna af: samenvatten, evalueren (‘hoe was dit gesprek voor je?’) en bedanken." },
               { t: "Zal ik je mentor mailen dat je ICT wilt?", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
-                fb: "Hulpvaardig, maar jij neemt de actie. Vraag eerst: ‘Wil je dat ik iets doe, of wil je zelf een zet zetten?’" },
+                fb: "Hulpvaardig, maar jij neemt de actie over. Vraag eerst: ‘Wil je dat ik iets doe, of wil je zelf een zet zetten?’" },
               { t: "Goed gesprek. Doei.", q: "mid", pts: {en:0,fo:0,on:0,pl:1,s:2},
                 fb: "Je sluit af, maar mist samenvatten, evalueren en een passend slot (rubric stap 4)." }
             ]
@@ -266,7 +383,7 @@
           {
             fase: "Stap 3 · Ontlokken",
             doel: "Voor- en nadelen, terug- en vooruitkijken, voornemens laten uitspreken. Bevestig change talk.",
-            client: "Als ik mindere, slaap ik vast beter. Alleen word ik dan die saaie op verjaardagen. En ontspannen? Geen idee hoe.",
+            client: "Als ik minder drink, slaap ik vast beter. Alleen word ik dan die saaie op verjaardagen. En ontspannen? Geen idee hoe.",
             hint: "Change talk (slapen) + sustain (saai / geen andere coping). Vergroot de change talk.",
             options: [
               { t: "Saaie mensen houden tenminste hun relatie.", q: "bad", pts: {en:0,fo:0,on:0,pl:0,s:0},
@@ -376,20 +493,25 @@
       step: 0,
       scores: { en: 0, fo: 0, on: 0, pl: 0, s: 0 },
       max: { en: 0, fo: 0, on: 0, pl: 0, s: 0 },
-      last: null
+      last: null,
+      hist: []
     };
 
     function $(sel) { return document.querySelector(sel); }
     // Amir spreekt: speelt de video met geluid, laat je pas kiezen als hij uitgesproken is.
+    // Stappen zonder video (src = null) tonen Amir als stilstaand beeld met zijn zin als tekst.
+    // Een stap die je al hebt gehoord (bijvoorbeeld na een stap terug) laadt stil: geen wachttijd.
+    const AMIR_STILL = "amir-still.jpg";
     const Talker = {
-      key: null, done: true, onDone: null, timer: null, els: null,
+      key: null, done: true, onDone: null, timer: null, els: null, heard: new Set(),
       init(root) {
         const q = s => root.querySelector(s);
         this.els = { video: q("video"), tap: q(".talk-tap"), status: q(".talk-status"), replay: q(".talk-replay") };
         const v = this.els.video;
         v.muted = false; v.defaultMuted = false; v.volume = 1;
+        v.poster = AMIR_STILL;
         v.addEventListener("ended", () => this.finish());
-        v.addEventListener("error", () => { if (this.key) this.finish("De video kon niet laden. Lees de tekst en kies je reactie."); });
+        v.addEventListener("error", () => { if (this.key && v.getAttribute("src")) this.finish("De video kon niet laden. Lees de tekst en kies je reactie."); });
         v.addEventListener("playing", () => {
           this.els.tap.hidden = true;
           if (!this.done) {
@@ -399,7 +521,7 @@
             this.timer = setTimeout(() => this.finish(), left * 1000);
           }
         });
-        v.addEventListener("click", () => { if (v.paused) this.play(); });
+        v.addEventListener("click", () => { if (v.paused && v.getAttribute("src")) this.play(); });
         this.els.tap.addEventListener("click", () => this.play());
         this.els.replay.addEventListener("click", () => { v.currentTime = 0; this.play(); });
       },
@@ -408,14 +530,34 @@
         if (this.key === key) return;            // zelfde stap: niet opnieuw starten
         const v = this.els.video;
         clearTimeout(this.timer);
-        this.key = key; this.done = false; this.onDone = onDone;
+        v.pause();
+        this.key = key; this.onDone = onDone;
+        this.els.tap.hidden = true;
+        v.poster = AMIR_STILL;
+        if (!src) {                              // geen video bij deze stap: stilstaand beeld
+          v.removeAttribute("src"); v.load();
+          this.done = true;
+          this.els.replay.hidden = true;
+          this.status("Amir kijkt je aan. Lees wat hij zegt en kies je reactie.");
+          if (onDone) onDone();
+          return;
+        }
+        v.src = src; v.load();
+        if (this.heard.has(key)) {               // al gehoord: stil laden, opnieuw luisteren kan via de knop
+          this.done = true;
+          this.els.replay.hidden = false;
+          this.status("Jouw beurt: kies je reactie.");
+          if (onDone) onDone();
+          return;
+        }
+        this.done = false;
         this.els.replay.hidden = true;
         this.status("Amir is aan het woord…");
-        v.src = src; v.load();
         this.play();
       },
       play() {
         const v = this.els.video;
+        if (!v.getAttribute("src")) return;
         v.muted = false;
         const p = v.play();
         if (p && p.catch) p.catch(err => {
@@ -429,6 +571,7 @@
         clearTimeout(this.timer);
         if (this.done) return;
         this.done = true;
+        if (this.key) this.heard.add(this.key);
         this.els.tap.hidden = true;
         this.els.replay.hidden = false;
         this.status(msg || "Jouw beurt: kies je reactie.");
@@ -447,7 +590,7 @@
 
     function talkKey() {
       const c = CASES[state.caseIndex];
-      return (state.screen === "play" && c && c.videos) ? c.id + "-" + state.step : null;
+      return (state.screen === "play" && c && c.talker) ? c.id + "-" + state.step : null;
     }
 
     function enableOptions() {
@@ -462,18 +605,24 @@
       const slot = document.getElementById("talkSlot");
       if (key && slot) {
         slot.appendChild(talkerEl);          // zelfde video-element, dus niet opnieuw starten
-        Talker.say(key, currentCase().videos[state.step], enableOptions);
+        Talker.say(key, currentStep().video || null, enableOptions);
       } else {
         Talker.stop();
         document.getElementById("talkerHome").appendChild(talkerEl);
       }
     }
 
+    function canBack() {
+      if (state.screen === "end") return state.hist.length > 0;
+      return state.screen === "play" && (!!state.last || state.step > 0);
+    }
+
     function updateHud() {
-      const fase = (state.screen === "play" && currentCase().steps[state.step]) ? currentCase().steps[state.step].fase.split("·")[0].trim() : "";
+      const fase = (state.screen === "play" && currentCase().steps[state.step]) ? "Stap " + (state.step + 1) + " van " + currentCase().steps.length : "";
       $("#hud-case").textContent = state.screen === "home" ? "Start" : (state.screen === "end" ? "Afronding" : (state.screen === "brief" ? "Startgesprek" : (fase || "Gesprek")));
       $("#hud-score").textContent = "Score " + state.scores.s;
       $("#btn-home").hidden = state.screen === "home";
+      $("#btn-back").hidden = !canBack();
     }
 
     function render() {
@@ -497,7 +646,7 @@
         <div class="grid2">
           <div class="choice-card" data-go="play">
             <h3>Hele ronde</h3>
-            <p class="small">Amir, Dennis en Karim achter elkaar. ± 15 minuten.</p>
+            <p class="small">Amir, Dennis en Karim achter elkaar. ± 20 minuten.</p>
           </div>
           <div class="choice-card" data-pick="0">
             <h3>Amir · school</h3>
@@ -535,10 +684,10 @@
       const s = currentStep();
       let html = `
         <div class="kicker">${c.title} · ${s.fase}</div>
-        ${c.videos ? `<div class="scene"><div id="talkSlot"></div><p class="client">“${s.client}”</p></div>` : `<p class="client">“${s.client}”</p>`}
+        ${c.talker ? `<div class="scene"><div id="talkSlot"></div><p class="client">“${s.client}”</p></div>` : `<p class="client">“${s.client}”</p>`}
       `;
       if (!state.last) {
-        const waiting = !!c.videos && Talker.isWaiting(c.id + "-" + state.step);
+        const waiting = !!c.talker && Talker.isWaiting(c.id + "-" + state.step);
         html += s.options.map((o, i) => `<button class="opt" data-opt="${i}"${waiting ? " disabled" : ""}>${o.t}</button>`).join("");
       } else {
         const o = s.options[state.last.i];
@@ -567,8 +716,8 @@
       const tips = [];
       if (pct("en") < 70) tips.push("Engageren: eerst veiligheid en erkenning. Geen waarom-vraag, geen plan, geen boodschap van ouders/partner.");
       if (pct("fo") < 70) tips.push("Focussen: vraag wat het gesprek nú nuttig maakt. Bepaal het doel samen, spring niet naar een ander eiland.");
-      if (pct("on") < 70) tips.push("Ontlokken: blijf bij verandertaal (wens, kunnen, redenen). Bevestig die zinnen. Vul de motivering niet in.");
-      if (pct("pl") < 70) tips.push("Plannen: kleine stap van de cliënt, strategie bij tegenslag, samenvatten, evalueren, netjes afronden.");
+      if (pct("on") < 70) tips.push("Ontlokken: maak eerst het waarom groter. Vraag naar voordelen van veranderen, nadelen van niets veranderen, uitzonderingen (wanneer gaat het al beter?) en gebruik schaalvragen voor belang en vertrouwen. Bevestig verandertaal en vul de motivering niet in.");
+      if (pct("pl") < 70) tips.push("Plannen: pas als het waarom groot genoeg is. Eerst samenvatten en toestemming vragen, dan een kleine stap van de cliënt zelf, strategie bij tegenslag, evalueren, netjes afronden.");
       if (!tips.length) tips.push("Sterke ronde. Volgende oefening: zelf een zin formuleren per fase, zoals in de 5-minutenopname.");
       return `
         <div class="kicker">Afronding</div>
@@ -593,6 +742,8 @@
       state.max = { en: 0, fo: 0, on: 0, pl: 0, s: 0 };
       state.last = null;
       state.step = 0;
+      state.hist = [];
+      Talker.heard.clear();
     }
 
     function computeMaxFor(cases) {
@@ -604,7 +755,24 @@
       }));
     }
 
+    // Stap terug: maakt je laatste keuze ongedaan (punten eraf) en zet je daar terug om opnieuw te kiezen.
+    // Staat je laatste keuze nog open op dit scherm (feedback zichtbaar), dan kies je opnieuw bij dezelfde stap.
+    // Anders ga je naar de vorige stap van dezelfde casus. Terug werkt binnen één casus, niet tussen casussen.
+    function goBack() {
+      if (!canBack()) return;
+      const h = state.hist[state.hist.length - 1];
+      if (!h) return;
+      if (state.screen === "play" && !state.last && (h.caseIndex !== state.caseIndex || h.step !== state.step - 1)) return;
+      state.hist.pop();
+      KEYS.forEach(k => state.scores[k] -= h.pts[k] || 0);
+      state.scores.s -= h.pts.s;
+      state.caseIndex = h.caseIndex; state.step = h.step;
+      state.screen = "play"; state.last = null;
+      render();
+    }
+
     function bind() {
+      document.getElementById("btn-back").onclick = goBack;
       document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
         state.only = null;
         state.caseIndex = 0; state.step = 0; state.screen = "brief"; state.last = null;
@@ -626,8 +794,11 @@
         const i = Number(el.getAttribute("data-opt"));
         if (state.last || (talkKey() && Talker.isWaiting(talkKey()))) return;
         const o = currentStep().options[i];
-        KEYS.forEach(k => state.scores[k] += o.pts[k] || 0);
-        state.scores.s += o.pts.s;
+        const pts = {};
+        KEYS.forEach(k => { pts[k] = o.pts[k] || 0; state.scores[k] += pts[k]; });
+        pts.s = o.pts.s;
+        state.scores.s += pts.s;
+        state.hist.push({ caseIndex: state.caseIndex, step: state.step, i, pts });
         state.last = { i }; render();
       });
       document.querySelectorAll("[data-next]").forEach(el => el.onclick = () => {
